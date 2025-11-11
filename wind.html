@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wind Energy - SolarTech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #28a745;
+            --secondary-color: #0077b6;
+            --accent-color: #0077b6;
+            --light-bg: #ffffff;
+            --light-text: #333;
+            --card-bg: white;
+            --shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        body.dark-mode {
+            --light-bg: #1a1a1a;
+            --light-text: #f0f0f0;
+            --card-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background-color: var(--light-bg);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            padding: 0.75rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 119, 182, 0.1);
+        }
+
+        body.dark-mode .navbar {
+            background: rgba(26, 26, 26, 0.97);
+            border-bottom: 1px solid rgba(0, 119, 182, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0077b6, #00b4d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+            min-width: fit-content;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--light-text);
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #0077b6, #00b4d8);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-menu a:hover {
+            color: #0077b6;
+            background: rgba(0, 119, 182, 0.08);
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: #0077b6;
+            background: rgba(0, 119, 182, 0.12);
+            font-weight: 600;
+        }
+
+        .nav-menu a.active::before {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .hamburger:hover {
+            background: rgba(0, 119, 182, 0.1);
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--light-text);
+            transition: 0.3s;
+            transform-origin: center;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* Dark Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--light-text);
+            color: var(--light-text);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: rotate(20deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,50 Q30,30 40,50 T60,50" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="2"/><path d="M70,40 Q80,20 90,40" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="2"/></svg>');
+            animation: windFlow 15s ease-in-out infinite;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: #f8f9fa;
+            padding: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #28a745;
+        }
+
+        /* Content Sections */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #0077b6;
+            border-left: 5px solid #0077b6;
+            padding-left: 1.5rem;
+        }
+
+        .section h3 {
+            font-size: 1.6rem;
+            margin: 2rem 0 1rem;
+            color: #333;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            background: #0077b6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 400px;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .video-placeholder h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #0077b6, #00b4d8);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 119, 182, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Process Steps */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .process-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #0077b6;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .step-number {
+            background: #0077b6;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .process-step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Types of Wind Energy */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .type-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #0077b6;
+            transition: all 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .type-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            color: #0077b6;
+        }
+
+        .type-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Comparison Grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pros, .cons {
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .pros {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .cons {
+            background: linear-gradient(135deg, #dc3545, #fd7e14);
+            color: white;
+        }
+
+        .pros h3, .cons h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .pros ul, .cons ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pros li, .cons li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .pros li::before {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: rgba(255,255,255,0.2);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .cons li::before {
+            content: '✗';
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: rgba(255,255,255,0.2);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Wind Calculator */
+        .calculator-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .calculator-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .input-group {
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #0077b6;
+        }
+
+        .calculate-btn {
+            background: #0077b6;
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+        }
+
+        .calculate-btn:hover {
+            background: #005577;
+            transform: translateY(-2px);
+        }
+
+        .calculator-result {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #28a745;
+        }
+
+        /* Animations */
+        @keyframes windFlow {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.1);
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            body.dark-mode .nav-menu {
+                background-color: #1a1a1a;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+
+            .nav-menu a::before {
+                display: none;
+            }
+
+            .nav-menu a:hover {
+                background: rgba(0, 119, 182, 0.1);
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🌞 SolarTech</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="solar.html">Solar Energy</a></li>
+                <li><a href="wind.html" class="active">Wind Energy</a></li>
+                <li><a href="hydro.html">Hydro Energy</a></li>
+                <li><a href="biomass.html">Biomass Energy</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>💨 Wind Energy</h1>
+            <p>Harness the power of moving air for clean, renewable electricity</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-content">
+            <a href="index.html">Home</a> / <a href="about.html">About</a> / <span>Wind Energy</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Introduction Section -->
+        <section class="section">
+            <h2>What is Wind Energy?</h2>
+            <p>Wind energy is electricity generated from the kinetic energy of moving air. Wind turbines convert the kinetic energy in wind into mechanical power, which can then be converted into electricity for use in homes, businesses, and communities. This renewable energy source has been used for centuries, from traditional windmills to modern wind farms that dot landscapes worldwide.</p>
+            
+            <p>Wind is created by the uneven heating of the Earth's surface by the sun. As long as the sun shines, the wind will blow, making it a truly renewable resource. Modern wind turbines can capture this energy efficiently and convert it into clean electricity without producing harmful emissions.</p>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2 style="color: #333; margin-bottom: 1rem;">📹 How Wind Energy Works & Generates Power</h2>
+            <p style="margin-bottom: 2rem; color: #666;">Watch this comprehensive educational video to understand how wind turbines generate clean electricity</p>
+            
+            <div class="video-container">
+                <video width="100%" height="auto" controls style="border-radius: 15px; display: block; width: 100%; height: auto;">
+                    <source src="videos/wind.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h3 style="color: #0077b6; margin-bottom: 1rem;">What You'll Learn:</h3>
+                <ul style="text-align: left; max-width: 600px; margin: 0 auto; list-style: none; padding: 0;">
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: #0077b6; font-weight: bold;">▸</span>
+                        How wind turbines convert kinetic energy into electrical energy
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: #0077b6; font-weight: bold;">▸</span>
+                        The mechanics of rotor blades and nacelle systems
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: #0077b6; font-weight: bold;">▸</span>
+                        How generators produce electricity from wind power
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: #0077b6; font-weight: bold;">▸</span>
+                        Wind farm layouts and optimal turbine placement
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: #0077b6; font-weight: bold;">▸</span>
+                        Integration with the power grid and energy storage
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="section">
+            <h2>Wind Energy Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">899</span>
+                    <span class="stat-label">GW global wind capacity</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">7.33%</span>
+                    <span class="stat-label">Global electricity from wind</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">20-25</span>
+                    <span class="stat-label">Years turbine lifespan</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">70%</span>
+                    <span class="stat-label">Cost reduction since 2009</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- How Wind Turbines Work -->
+        <section class="section">
+            <h2>How Wind Turbines Generate Electricity</h2>
+            <p>Modern wind turbines are marvels of engineering that efficiently convert wind energy into electricity through a sophisticated process:</p>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Wind Capture</h4>
+                    <p>Aerodynamically designed blades capture kinetic energy from wind. The curved shape creates lift, similar to airplane wings, causing rotation.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Rotor Assembly</h4>
+                    <p>Three blades connected to a hub form the rotor, which typically rotates at 15-50 RPM, optimized for maximum energy capture.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>Gearbox Amplification</h4>
+                    <p>A gearbox increases the rotation speed from about 30-60 RPM to approximately 1000-1800 RPM required by the generator.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>Electricity Generation</h4>
+                    <p>A generator converts the high-speed rotation into electricity, which is then conditioned and fed into the electrical grid.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Types of Wind Energy -->
+        <section class="section">
+            <h2>Types of Wind Energy Systems</h2>
+            <div class="types-grid">
+                <div class="type-card">
+                    <span class="type-icon">🏔️</span>
+                    <h4>Onshore Wind Farms</h4>
+                    <p>Land-based wind turbines that are typically easier and less expensive to install and maintain. They form the majority of global wind capacity.</p>
+                <div class="type-card">
+                    <span class="type-icon">🌪️</span>
+                    <h4>Vertical Axis Turbines</h4>
+                    <p>Alternative design with vertical rotation axis, suitable for urban environments and areas with turbulent wind patterns.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>Works with turbulent winds</li>
+                        <li>Lower noise levels</li>
+                        <li>Easier maintenance</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advantages and Disadvantages -->
+        <section class="section">
+            <h2>Wind Energy: Advantages vs Disadvantages</h2>
+            <div class="comparison">
+                <div class="pros">
+                    <h3>✓ Advantages</h3>
+                    <ul>
+                        <li>Clean, renewable energy source</li>
+                        <li>No fuel costs or emissions during operation</li>
+                        <li>Land can still be used for farming beneath turbines</li>
+                        <li>Mature technology with proven track record</li>
+                        <li>Creates jobs in rural communities</li>
+                        <li>Costs have decreased significantly</li>
+                        <li>Quick installation compared to other power plants</li>
+                        <li>Can provide energy independence</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h3>✗ Disadvantages</h3>
+                    <ul>
+                        <li>Intermittent power generation</li>
+                        <li>Visual and noise impact on landscapes</li>
+                        <li>Potential impact on bird and bat populations</li>
+                        <li>Requires consistent wind speeds</li>
+                        <li>Transportation of large turbines is challenging</li>
+                        <li>Weather dependent energy production</li>
+                        <li>Initial investment can be substantial</li>
+                        <li>Grid integration challenges</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wind Energy Calculator -->
+        <section class="calculator-section">
+            <h2 style="color: #333; margin-bottom: 1rem;">🌪️ Wind Energy Calculator</h2>
+            <p>Calculate the potential wind energy production for your location!</p>
+            
+            <div class="calculator-inputs">
+                <div class="input-group">
+                    <label for="turbineCapacity">Turbine Capacity (kW)</label>
+                    <input type="number" id="turbineCapacity" placeholder="e.g., 2500" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="windSpeed">Average Wind Speed (m/s)</label>
+                    <input type="number" id="windSpeed" placeholder="e.g., 7.5" min="1" max="25" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="efficiency">Turbine Efficiency (%)</label>
+                    <input type="number" id="efficiency" placeholder="e.g., 35" min="1" max="50" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="operatingHours">Operating Hours/Year</label>
+                    <input type="number" id="operatingHours" placeholder="e.g., 7500" min="1000" max="8760">
+                </div>
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateWindEnergy()">Calculate Wind Energy</button>
+            
+            <div class="calculator-result" id="windResult">
+                Enter all values above to see your wind energy analysis
+            </div>
+        </section>
+
+        <!-- Global Wind Energy -->
+        <section class="section">
+            <h2>Global Wind Energy Development</h2>
+            <p>Wind energy has experienced remarkable growth worldwide, becoming one of the fastest-growing renewable energy technologies:</p>
+            
+            <h3>🌍 Leading Wind Energy Countries</h3>
+            <p><strong>China</strong> leads global wind capacity with over 280 GW installed, followed by the United States (120+ GW), Germany (60+ GW), and India (60+ GW). These countries have invested heavily in wind infrastructure and supportive policies.</p>
+            
+            <h3>📈 Market Trends</h3>
+            <p><strong>Offshore Growth:</strong> Offshore wind is expanding rapidly, with Europe leading development. Floating wind platforms are opening new possibilities for deeper water installations.</p>
+            
+            <p><strong>Larger Turbines:</strong> Modern turbines are getting bigger and more efficient. Offshore turbines now exceed 15 MW capacity, with rotor diameters over 200 meters.</p>
+            
+            <p><strong>Grid Integration:</strong> Advanced forecasting and energy storage solutions are improving wind energy's reliability and grid integration capabilities.</p>
+            
+            <h3>🇮🇳 India's Wind Energy</h3>
+            <p>India ranks 4th globally in wind power capacity with significant potential along its coastal regions. The country aims to achieve 60 GW of wind capacity by 2030, with growing focus on offshore wind development along the Gujarat and Tamil Nadu coasts.</p>
+        </section>
+
+        <!-- Environmental Impact -->
+        <section class="section">
+            <h2>Environmental Impact and Benefits</h2>
+            <p>Wind energy provides substantial environmental benefits while addressing some ecological considerations:</p>
+            
+            <h3>🌱 Positive Impacts</h3>
+            <p><strong>Carbon Reduction:</strong> Wind turbines typically offset their manufacturing emissions within 6-12 months of operation and provide clean electricity for 20-25 years.</p>
+            
+            <p><strong>Air Quality:</strong> Wind energy produces no air pollutants during operation, helping improve air quality and reduce respiratory health issues.</p>
+            
+            <p><strong>Water Conservation:</strong> Unlike thermal power plants, wind turbines require no water for cooling, conserving precious water resources.</p>
+            
+            <h3>🦅 Wildlife Considerations</h3>
+            <p><strong>Bird and Bat Protection:</strong> Modern wind farms employ wildlife-friendly designs, radar systems to detect bird migrations, and strategic placement to minimize impacts. Studies show well-sited wind farms have minimal impact on bird populations.</p>
+            
+            <p><strong>Habitat Preservation:</strong> Wind farms occupy only 2-3% of land area, allowing continued agricultural use and wildlife habitat preservation between turbines.</p>
+        </section>
+
+        <!-- Future of Wind Energy -->
+        <section class="section">
+            <h2>Future of Wind Technology</h2>
+            <p>The wind energy sector continues to innovate with exciting developments on the horizon:</p>
+            
+            <h3>🔬 Emerging Technologies</h3>
+            <p><strong>Floating Wind Platforms:</strong> Enable wind energy in deeper waters where winds are stronger and more consistent, opening vast new areas for development.</p>
+            
+            <p><strong>Vertical Axis Innovations:</strong> New vertical axis designs optimized for urban environments and distributed generation applications.</p>
+            
+            <p><strong>Airborne Wind Energy:</strong> High-altitude systems that capture stronger, more consistent winds using kites, tethered aircraft, or aerial platforms.</p>
+            
+            <p><strong>Smart Turbines:</strong> AI-powered turbines that optimize performance, predict maintenance needs, and adapt to changing wind conditions in real-time.</p>
+            
+            <h3>📊 Industry Outlook</h3>
+            <p>The Global Wind Energy Council projects wind capacity to triple by 2030, driven by declining costs, supportive policies, and corporate renewable energy commitments. Offshore wind, in particular, is expected to see exponential growth as technology matures and costs decrease.</p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="solar.html">Solar Energy</a>
+                <a href="wind.html">Wind Energy</a>
+                <a href="hydro.html">Hydro Energy</a>
+                <a href="biomass.html">Biomass Energy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p>&copy; 2025 SolarTech. Powering the future with renewable energy.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        });
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Wind Energy Calculator
+        function calculateWindEnergy() {
+            const turbineCapacity = parseFloat(document.getElementById('turbineCapacity').value);
+            const windSpeed = parseFloat(document.getElementById('windSpeed').value);
+            const efficiency = parseFloat(document.getElementById('efficiency').value);
+            const operatingHours = parseFloat(document.getElementById('operatingHours').value);
+            const resultDiv = document.getElementById('windResult');
+
+            if (!turbineCapacity || !windSpeed || !efficiency || !operatingHours ||
+                turbineCapacity <= 0 || windSpeed <= 0 || efficiency <= 0 || operatingHours <= 0) {
+                resultDiv.innerHTML = '⚠️ Please enter valid positive numbers for all fields';
+                return;
+            }
+
+            // Calculate energy production based on wind speed and efficiency
+            const capacityFactor = Math.min((efficiency / 100) * Math.pow(windSpeed / 7, 3), 0.6); // Simplified calculation
+            const yearlyKwh = turbineCapacity * operatingHours * capacityFactor;
+            const dailyKwh = yearlyKwh / 365;
+            const monthlyKwh = yearlyKwh / 12;
+
+            // Environmental impact calculations
+            const co2Savings = yearlyKwh * 0.82; // kg CO2 per kWh
+            const treesEquivalent = co2Savings / 22; // Average CO2 absorbed by a tree per year
+            const homesSupplied = yearlyKwh / 10000; // Average home consumption ~10,000 kWh/year
+
+            // Economic estimates (rough calculations)
+            const revenuePerKwh = 4.5; // Average power purchase price in India
+            const yearlyRevenue = yearlyKwh * revenuePerKwh;
+            const turbineCost = turbineCapacity * 80000; // Rough estimate ₹80,000/kW
+
+            resultDiv.innerHTML = `
+                <div style="text-align: left;">
+                    <h4 style="color: #0077b6; margin-bottom: 1.5rem; text-align: center;">💨 Wind Energy Analysis</h4>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #0077b6;">${turbineCapacity} kW</div>
+                            <div style="font-size: 0.9rem; color: #666;">Turbine Capacity</div>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #28a745;">${(capacityFactor * 100).toFixed(1)}%</div>
+                            <div style="font-size: 0.9rem; color: #666;">Capacity Factor</div>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #fd7e14;">${homesSupplied.toFixed(0)}</div>
+                            <div style="font-size: 0.9rem; color: #666;">Homes Supplied</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <h5 style="color: #333; margin-bottom: 1rem;">⚡ Energy Production:</h5>
+                            <p><strong>Daily:</strong> ${dailyKwh.toFixed(2)} kWh</p>
+                            <p><strong>Monthly:</strong> ${monthlyKwh.toFixed(2)} kWh</p>
+                            <p><strong>Yearly:</strong> ${yearlyKwh.toFixed(2)} kWh</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #333; margin-bottom: 1rem;">💰 Economic Value:</h5>
+                            <p><strong>Annual Revenue:</strong> ₹${yearlyRevenue.toLocaleString()}</p>
+                            <p><strong>20-Year Revenue:</strong> ₹${(yearlyRevenue * 20).toLocaleString()}</p>
+                            <p><strong>Est. Turbine Cost:</strong> ₹${turbineCost.toLocaleString()}</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #e8f5e8; border-radius: 10px;">
+                        <h5 style="color: #28a745; margin-bottom: 1rem;">🌱 Environmental Impact (Annual):</h5>
+                        <p><strong>CO₂ Reduced:</strong> ${co2Savings.toFixed(0)} kg</p>
+                        <p><strong>Equivalent to:</strong> ${treesEquivalent.toFixed(0)} trees planted</p>
+                        <p><strong>Clean Energy:</strong> Powers ${homesSupplied.toFixed(0)} average homes</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Animate elements on scroll
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.stat-card, .process-step, .type-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = elementTop < window.innerHeight - 100;
+                
+                if (elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.stat-card, .process-step, .type-card');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
+
+ <!-- top: 1rem; padding-left: 1rem;">
+                        <li>Lower installation costs</li>
+                        <li>Easier maintenance access</li>
+                        <li>Established technology</li>
+                    </ul>
+                </div>
+                <div class="type-card">
+                    <span class="type-icon">🌊</span>
+                    <h4>Offshore Wind Farms</h4>
+                    <p>Turbines installed in bodies of water where winds are typically stronger and more consistent, offering higher energy yields.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>Higher wind speeds</li>
+                        <li>Less visual impact</li>
+                        <li>Larger turbine capacity</li>
+                    </ul>
+                </div>
+                <div class="type-card">
+                    <span class="type-icon">🏠</span>
+                    <h4>Small-Scale Wind</h4>
+                    <p>Smaller turbines designed for residential, commercial, or community applications, providing localized renewable energy.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>Distributed energy generation</li>
+                        <li>Reduced transmission losses</li>
+                        <li>Energy independence</li>
+                    </ul>
+                </div>
+                <div class="type-card">
+                    <span class="type-icon">🌪️</span>
+                    <h4>Vertical Axis Turbines</h4>
+                    <p>Alternative design with vertical rotation axis, suitable for urban environments and areas with turbulent wind patterns.</p>
+                    <ul style="margin- -->

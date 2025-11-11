@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Energy - SolarTech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #28a745;
+            --secondary-color: #0077b6;
+            --accent-color: #f4c10f;
+            --light-bg: #ffffff;
+            --light-text: #333;
+            --card-bg: white;
+            --shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        body.dark-mode {
+            --light-bg: #1a1a1a;
+            --light-text: #f0f0f0;
+            --card-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background-color: var(--light-bg);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            padding: 0.75rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(244, 193, 15, 0.1);
+        }
+
+        body.dark-mode .navbar {
+            background: rgba(26, 26, 26, 0.97);
+            border-bottom: 1px solid rgba(244, 193, 15, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f4c10f, #ff8500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+            min-width: fit-content;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--light-text);
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #f4c10f, #ff8500);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-menu a:hover {
+            color: #f4c10f;
+            background: rgba(244, 193, 15, 0.08);
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: #f4c10f;
+            background: rgba(244, 193, 15, 0.12);
+            font-weight: 600;
+        }
+
+        .nav-menu a.active::before {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .hamburger:hover {
+            background: rgba(244, 193, 15, 0.1);
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--light-text);
+            transition: 0.3s;
+            transform-origin: center;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* Dark Theme Toggle Button */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--light-text);
+            color: var(--light-text);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: rotate(20deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(135deg, #f4c10f 0%, #ff8500 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--card-bg);
+            padding: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        body.dark-mode .breadcrumb a {
+            color: #ccc;
+        }
+
+        .breadcrumb a:hover {
+            color: #28a745;
+        }
+
+        /* Content Sections */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #f4c10f;
+            border-left: 5px solid #f4c10f;
+            padding-left: 1.5rem;
+        }
+
+        .section h3 {
+            font-size: 1.6rem;
+            margin: 2rem 0 1rem;
+            color: var(--light-text);
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            background: #333;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 400px;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .video-placeholder h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f4c10f, #ff8500);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(244, 193, 15, 0.3);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Process Steps */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .process-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #f4c10f;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .step-number {
+            background: #f4c10f;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .process-step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #28a745;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            color: #28a745;
+        }
+
+        .benefit-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 3rem 0;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: #f4c10f;
+            color: white;
+            padding: 1.5rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .pro {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .con {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .calculator-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .input-group {
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #f4c10f;
+        }
+
+        .calculate-btn {
+            background: #f4c10f;
+            color: #333;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+        }
+
+        .calculate-btn:hover {
+            background: #e6b000;
+            transform: translateY(-2px);
+        }
+
+        .calculator-result {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #28a745;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.1);
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            body.dark-mode .nav-menu {
+                background-color: #1a1a1a;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+
+            .nav-menu a::before {
+                display: none;
+            }
+
+            .nav-menu a:hover {
+                background: rgba(244, 193, 15, 0.1);
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 0 1rem;
+            }
+
+            .calculator-section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🌞 SolarTech</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="solar.html" class="active">Solar Energy</a></li>
+                <li><a href="wind.html">Wind Energy</a></li>
+                <li><a href="hydro.html">Hydro Energy</a></li>
+                <li><a href="biomass.html">Biomass Energy</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>☀️ Solar Energy</h1>
+            <p>Harness the unlimited power of the sun for a sustainable future</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-content">
+            <a href="index.html">Home</a> / <a href="about.html">About</a> / <span>Solar Energy</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Introduction Section -->
+        <section class="section">
+            <h2>What is Solar Energy?</h2>
+            <p>Solar energy is radiant light and heat from the Sun that is harnessed using a range of ever-evolving technologies such as solar heating, photovoltaics, solar thermal energy, solar architecture, molten salt power plants and artificial photosynthesis. It is an essential source of renewable energy, and its technologies are broadly characterized as either passive solar or active solar depending on how they capture and distribute solar energy or convert it into solar power.</p>
+            
+            <p>The Earth receives 173,000 terawatts of solar energy continuously - that's more than 10,000 times the world's total energy use. This abundant energy source offers tremendous potential to meet our growing energy demands while reducing our carbon footprint and dependence on fossil fuels.</p>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2 style="color: #333; margin-bottom: 1rem;">📹 Learn About Solar Energy</h2>
+            <p style="margin-bottom: 2rem; color: #666;">Watch this comprehensive video to understand how solar energy works and its benefits</p>
+            
+            <div class="video-container">
+                <video width="100%" height="auto" controls style="border-radius: 15px; display: block; width: 100%; height: auto;">
+                    <source src="videos/solar.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="section">
+            <h2>Solar Energy by the Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">173,000</span>
+                    <span class="stat-label">Terawatts hit Earth continuously</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3.6%</span>
+                    <span class="stat-label">Global electricity from solar</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">25+</span>
+                    <span class="stat-label">Years typical panel lifespan</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">85%</span>
+                    <span class="stat-label">Cost reduction since 2010</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- How Solar Works -->
+        <section class="section">
+            <h2>How Solar Energy Works</h2>
+            <p>Solar panels convert sunlight into electricity through the photovoltaic effect. Here's a step-by-step breakdown of this fascinating process:</p>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Sunlight Absorption</h4>
+                    <p>Solar panels contain photovoltaic cells made of semiconductor materials (usually silicon) that absorb photons from sunlight when they hit the panel surface.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Electron Movement</h4>
+                    <p>When photons strike the solar cells, they knock electrons loose from atoms in the semiconductor material, creating electron-hole pairs and generating an electric current.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>DC Current Generation</h4>
+                    <p>The built-in electric field in the solar cells forces the loose electrons to flow in one direction, creating direct current (DC) electricity.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>AC Conversion & Usage</h4>
+                    <p>An inverter converts the DC electricity to alternating current (AC) that can be used in homes, businesses, or fed back into the electrical grid.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits of Solar Energy -->
+        <section class="section">
+            <h2>Benefits of Solar Energy</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">🌱</span>
+                    <h4>Environmentally Friendly</h4>
+                    <p>Solar energy produces zero emissions during operation, helping combat climate change and reduce air pollution.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">💰</span>
+                    <h4>Cost Savings</h4>
+                    <p>Significantly reduce or eliminate electricity bills while increasing property value with solar panel installations.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🔄</span>
+                    <h4>Renewable Resource</h4>
+                    <p>The sun provides unlimited energy that will be available for billions of years, unlike finite fossil fuels.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🔧</span>
+                    <h4>Low Maintenance</h4>
+                    <p>Solar panels require minimal maintenance and have no moving parts, ensuring reliable operation for decades.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🏠</span>
+                    <h4>Energy Independence</h4>
+                    <p>Generate your own electricity and reduce dependence on utility companies and fluctuating energy prices.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">👥</span>
+                    <h4>Job Creation</h4>
+                    <p>The solar industry creates jobs in manufacturing, installation, maintenance, and research & development.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="section">
+            <h2>Solar Energy: Pros vs Cons</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Advantages</th>
+                            <th>Disadvantages</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td class="pro">Low operating costs, decreasing installation prices</td>
+                            <td class="con">High upfront investment required</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Environment</strong></td>
+                            <td class="pro">Zero emissions, reduces carbon footprint</td>
+                            <td class="con">Manufacturing involves some pollution</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reliability</strong></td>
+                            <td class="pro">25+ year lifespan, minimal maintenance</td>
+                            <td class="con">Weather dependent, intermittent generation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Installation</strong></td>
+                            <td class="pro">Can be installed on existing structures</td>
+                            <td class="con">Requires adequate roof space/land area</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Energy Storage</strong></td>
+                            <td class="pro">Can be paired with battery systems</td>
+                            <td class="con">Battery storage adds significant cost</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Solar Calculator -->
+        <section class="calculator-section">
+            <h2 style="color: #333; margin-bottom: 1rem;">🔌 Solar Energy Calculator</h2>
+            <p>Calculate your potential solar energy production and savings!</p>
+            
+            <div class="calculator-inputs">
+                <div class="input-group">
+                    <label for="panelWatts">Solar Panel Watts</label>
+                    <input type="number" id="panelWatts" placeholder="e.g., 300" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="numPanels">Number of Panels</label>
+                    <input type="number" id="numPanels" placeholder="e.g., 10" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="sunHours">Sun Hours/Day</label>
+                    <input type="number" id="sunHours" placeholder="e.g., 5.5" min="1" max="12" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="electricityRate">Electricity Rate (₹/kWh)</label>
+                    <input type="number" id="electricityRate" placeholder="e.g., 8.50" min="0" step="0.01">
+                </div>
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateSolarSystem()">Calculate Solar Potential</button>
+            
+            <div class="calculator-result" id="solarResult">
+                Enter all values above to see your comprehensive solar energy analysis
+            </div>
+        </section>
+
+        <!-- Future of Solar -->
+        <section class="section">
+            <h2>Future of Solar Technology</h2>
+            <p>The solar energy industry continues to evolve with groundbreaking innovations that promise even greater efficiency and accessibility:</p>
+            
+            <h3>🔬 Emerging Technologies</h3>
+            <p><strong>Perovskite Solar Cells:</strong> Next-generation solar cells with potential efficiency rates above 40% and significantly lower manufacturing costs than traditional silicon panels.</p>
+            
+            <p><strong>Floating Solar Farms:</strong> Solar panels installed on water bodies (floatovoltaics), which reduce land use while improving efficiency through natural cooling and reduced evaporation.</p>
+            
+            <p><strong>Building-Integrated Photovoltaics (BIPV):</strong> Solar cells seamlessly integrated into building materials like windows, walls, and roofing materials, making every building a potential power generator.</p>
+            
+            <p><strong>Solar Paint and Films:</strong> Revolutionary thin-film technology that could transform any surface into a solar panel using photovoltaic paint, films, or flexible materials.</p>
+            
+            <h3>📈 Market Outlook</h3>
+            <p>The global solar industry is experiencing unprecedented growth with capacity expected to triple by 2030. Costs have declined by over 85% since 2010, making solar the cheapest source of electricity in many regions worldwide. India aims to achieve 100 GW of solar capacity by 2030 as part of its renewable energy transition.</p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="solar.html">Solar Energy</a>
+                <a href="wind.html">Wind Energy</a>
+                <a href="hydro.html">Hydro Energy</a>
+                <a href="biomass.html">Biomass Energy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p>&copy; 2025 SolarTech. Powering the future with renewable energy.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme preference or default to light mode
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            
+            // Update button icon
+            themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+            
+            // Save preference
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        });
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Advanced Solar Calculator
+        function calculateSolarSystem() {
+            const panelWatts = parseFloat(document.getElementById('panelWatts').value);
+            const numPanels = parseFloat(document.getElementById('numPanels').value);
+            const sunHours = parseFloat(document.getElementById('sunHours').value);
+            const electricityRate = parseFloat(document.getElementById('electricityRate').value);
+            const resultDiv = document.getElementById('solarResult');
+
+            if (!panelWatts || !numPanels || !sunHours || !electricityRate || 
+                panelWatts <= 0 || numPanels <= 0 || sunHours <= 0 || electricityRate <= 0) {
+                resultDiv.innerHTML = '⚠️ Please enter valid positive numbers for all fields';
+                return;
+            }
+
+            // Calculate system specifications
+            const totalWatts = panelWatts * numPanels;
+            const totalKw = totalWatts / 1000;
+            
+            // Calculate energy production
+            const dailyKwh = (totalWatts * sunHours) / 1000;
+            const monthlyKwh = dailyKwh * 30;
+            const yearlyKwh = dailyKwh * 365;
+
+            // Calculate financial savings
+            const dailySavings = dailyKwh * electricityRate;
+            const monthlySavings = monthlyKwh * electricityRate;
+            const yearlySavings = yearlyKwh * electricityRate;
+
+            // Calculate environmental impact
+            const co2Savings = yearlyKwh * 0.82; // kg CO2 per kWh in India
+            const treesEquivalent = co2Savings / 22; // Average CO2 absorbed by a tree per year
+
+            // Estimate system cost (rough estimate for India)
+            const estimatedCost = totalKw * 50000; // ₹50,000 per kW
+
+            // Payback period
+            const paybackYears = estimatedCost / yearlySavings;
+
+            resultDiv.innerHTML = `
+                <div style="text-align: left;">
+                    <h4 style="color: #f4c10f; margin-bottom: 1.5rem; text-align: center;">🔋 Your Solar System Analysis</h4>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #f4c10f;">${totalKw} kW</div>
+                            <div style="font-size: 0.9rem; color: #666;">System Size</div>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #28a745;">₹${yearlySavings.toLocaleString()}</div>
+                            <div style="font-size: 0.9rem; color: #666;">Annual Savings</div>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #0077b6;">${paybackYears.toFixed(1)} years</div>
+                            <div style="font-size: 0.9rem; color: #666;">Payback Period</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <h5 style="color: #333; margin-bottom: 1rem;">📊 Energy Production:</h5>
+                            <p><strong>Daily:</strong> ${dailyKwh.toFixed(2)} kWh</p>
+                            <p><strong>Monthly:</strong> ${monthlyKwh.toFixed(2)} kWh</p>
+                            <p><strong>Yearly:</strong> ${yearlyKwh.toFixed(2)} kWh</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #333; margin-bottom: 1rem;">💰 Financial Savings:</h5>
+                            <p><strong>Daily:</strong> ₹${dailySavings.toFixed(2)}</p>
+                            <p><strong>Monthly:</strong> ₹${monthlySavings.toFixed(2)}</p>
+                            <p><strong>25-Year Savings:</strong> ₹${(yearlySavings * 25).toLocaleString()}</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #e8f5e8; border-radius: 10px;">
+                        <h5 style="color: #28a745; margin-bottom: 1rem;">🌱 Environmental Impact (Annual):</h5>
+                        <p><strong>CO₂ Reduced:</strong> ${co2Savings.toFixed(0)} kg</p>
+                        <p><strong>Equivalent to:</strong> ${treesEquivalent.toFixed(0)} trees planted</p>
+                        <p><strong>Estimated System Cost:</strong> ₹${estimatedCost.toLocaleString()}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Animate elements on scroll
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.stat-card, .process-step, .benefit-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = elementTop < window.innerHeight - 100;
+                
+                if (elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.stat-card, .process-step, .benefit-card');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

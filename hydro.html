@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydro Energy - SolarTech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #28a745;
+            --secondary-color: #0077b6;
+            --accent-color: #00b4d8;
+            --light-bg: #ffffff;
+            --light-text: #333;
+            --card-bg: white;
+            --shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        body.dark-mode {
+            --light-bg: #1a1a1a;
+            --light-text: #f0f0f0;
+            --card-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background-color: var(--light-bg);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            padding: 0.75rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 180, 216, 0.1);
+        }
+
+        body.dark-mode .navbar {
+            background: rgba(26, 26, 26, 0.97);
+            border-bottom: 1px solid rgba(0, 180, 216, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+            min-width: fit-content;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--light-text);
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00b4d8, #0077b6);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-menu a:hover {
+            color: #00b4d8;
+            background: rgba(0, 180, 216, 0.08);
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: #00b4d8;
+            background: rgba(0, 180, 216, 0.12);
+            font-weight: 600;
+        }
+
+        .nav-menu a.active::before {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .hamburger:hover {
+            background: rgba(0, 180, 216, 0.1);
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--light-text);
+            transition: 0.3s;
+            transform-origin: center;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* Dark Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--light-text);
+            color: var(--light-text);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: rotate(20deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,50 Q20,30 30,50 T50,50 T70,50 T90,50" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="2"/><path d="M15,60 Q25,40 35,60 T55,60 T75,60 T95,60" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="2"/></svg>');
+            animation: waterFlow 20s ease-in-out infinite;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: #f8f9fa;
+            padding: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #28a745;
+        }
+
+        /* Content Sections */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #00b4d8;
+            border-left: 5px solid #00b4d8;
+            padding-left: 1.5rem;
+        }
+
+        .section h3 {
+            font-size: 1.6rem;
+            margin: 2rem 0 1rem;
+            color: #333;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .video-placeholder {
+            background: #00b4d8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 400px;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .video-placeholder h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 180, 216, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Process Steps */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .process-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #00b4d8;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .step-number {
+            background: #00b4d8;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .process-step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Types of Hydro Energy */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .type-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #00b4d8;
+            transition: all 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .type-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            color: #00b4d8;
+        }
+
+        .type-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Comparison Grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pros, .cons {
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .pros {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .cons {
+            background: linear-gradient(135deg, #dc3545, #fd7e14);
+            color: white;
+        }
+
+        .pros h3, .cons h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .pros ul, .cons ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pros li, .cons li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .pros li::before, .cons li::before {
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: rgba(255,255,255,0.2);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .pros li::before { content: '✓'; }
+        .cons li::before { content: '✗'; }
+
+        /* Calculator Section */
+        .calculator-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .calculator-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .input-group {
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #00b4d8;
+        }
+
+        .calculate-btn {
+            background: #00b4d8;
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+        }
+
+        .calculate-btn:hover {
+            background: #0077b6;
+            transform: translateY(-2px);
+        }
+
+        .calculator-result {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #28a745;
+        }
+
+        /* Animations */
+        @keyframes waterFlow {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(-10px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.1);
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            body.dark-mode .nav-menu {
+                background-color: #1a1a1a;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+
+            .nav-menu a::before {
+                display: none;
+            }
+
+            .nav-menu a:hover {
+                background: rgba(0, 180, 216, 0.1);
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🌞 SolarTech</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="solar.html">Solar Energy</a></li>
+                <li><a href="wind.html">Wind Energy</a></li>
+                <li><a href="hydro.html" class="active">Hydro Energy</a></li>
+                <li><a href="biomass.html">Biomass Energy</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🌊 Hydro Energy</h1>
+            <p>Harness the power of flowing water for clean, reliable electricity</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-content">
+            <a href="index.html">Home</a> / <a href="about.html">About</a> / <span>Hydro Energy</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Introduction Section -->
+        <section class="section">
+            <h2>What is Hydro Energy?</h2>
+            <p>Hydroelectric energy is electricity generated by harnessing the power of moving water. It's one of the oldest and most widely used renewable energy technologies, converting the kinetic energy of flowing or falling water into electricity. From ancient water wheels to modern turbines, humans have utilized water power for millennia.</p>
+            
+            <p>Hydroelectric power plants use the force of moving water to spin turbines connected to generators. The amount of electricity generated depends on two factors: the volume of water flow and the height from which it falls (called "head"). Large dams create reservoirs that store water at elevation, while run-of-river systems use natural water flow.</p>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2 style="color: #333; margin-bottom: 1rem;">📹 How Hydroelectric Power Works</h2>
+            <p style="margin-bottom: 2rem; color: #666;">Learn about hydroelectric power generation and dam technology</p>
+            
+            <div class="video-container">
+                <video width="100%" height="auto" controls style="border-radius: 15px; display: block; width: 100%; height: auto;">
+                    <source src="videos/hydro.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="section">
+            <h2>Hydroelectric Power Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">1,308</span>
+                    <span class="stat-label">GW global hydro capacity</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">15.9%</span>
+                    <span class="stat-label">Global electricity from hydro</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">50-100</span>
+                    <span class="stat-label">Years typical dam lifespan</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">90%+</span>
+                    <span class="stat-label">Energy conversion efficiency</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- How Hydroelectric Power Works -->
+        <section class="section">
+            <h2>How Hydroelectric Power Generation Works</h2>
+            <p>Hydroelectric power plants convert the energy of flowing water into electricity through a well-established process:</p>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Water Collection</h4>
+                    <p>Dams create reservoirs that collect and store water from rivers and streams, creating a large body of water at elevated height.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Controlled Water Release</h4>
+                    <p>Water flows through large pipes called penstocks, which direct the water flow toward the turbines with tremendous force.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>Turbine Rotation</h4>
+                    <p>The flowing water strikes turbine blades, causing them to rotate at high speed. Different turbine designs optimize for various water conditions.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>Electricity Generation</h4>
+                    <p>Generators convert the mechanical rotation of turbines into electricity, which is then transmitted through power lines to communities.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Types of Hydro Energy -->
+        <section class="section">
+            <h2>Types of Hydroelectric Systems</h2>
+            <div class="types-grid">
+                <div class="type-card">
+                    <span class="type-icon">🏔️</span>
+                    <h4>Large Conventional Dams</h4>
+                    <p>Major hydroelectric facilities with large dams and reservoirs, typically generating hundreds of megawatts of electricity.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>High power output (100+ MW)</li>
+                        <li>Long operational life (50-100 years)</li>
+                        <li>Multiple benefits (flood control, water supply)</li>
+                        <li>Grid stability and base-load power</li>
+                    </ul>
+                </div>
+                <div class="type-card">
+                    <span class="type-icon">💧</span>
+                    <h4>Run-of-River Systems</h4>
+                    <p>Hydroelectric plants that use natural river flow without large reservoirs, causing minimal environmental disruption.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>Lower environmental impact</li>
+                        <li>Faster development timeline</li>
+                        <li>Variable power output</li>
+                        <li>Preserves natural river flow</li>
+                    </ul>
+                </div>
+                <div class="type-card">
+                    <span class="type-icon">🔄</span>
+                    <h4>Pumped Storage</h4>
+                    <p>Energy storage systems that pump water to upper reservoirs during low demand and release it during peak demand.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>Grid energy storage</li>
+                        <li>Peak demand response</li>
+                        <li>Grid frequency regulation</li>
+                        <li>Renewable energy backup</li>
+                    </ul>
+                </div>
+                <div class="type-card">
+                    <span class="type-icon">🏞️</span>
+                    <h4>Small & Micro Hydro</h4>
+                    <p>Smaller installations (under 10 MW) suitable for local communities and distributed energy generation.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>Community-scale power (1-10 MW)</li>
+                        <li>Lower construction costs</li>
+                        <li>Rural electrification</li>
+                        <li>Minimal environmental impact</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advantages and Disadvantages -->
+        <section class="section">
+            <h2>Hydroelectric Energy: Advantages vs Disadvantages</h2>
+            <div class="comparison">
+                <div class="pros">
+                    <h3>✓ Advantages</h3>
+                    <ul>
+                        <li>Very long lifespan (50-100+ years)</li>
+                        <li>Highly efficient energy conversion (>90%)</li>
+                        <li>Provides flood control and water supply</li>
+                        <li>Can respond quickly to electricity demand</li>
+                        <li>Low operating and maintenance costs</li>
+                        <li>Creates recreational opportunities</li>
+                        <li>Reliable, predictable power generation</li>
+                        <li>No fuel costs or emissions during operation</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h3>✗ Disadvantages</h3>
+                    <ul>
+                        <li>High initial construction costs</li>
+                        <li>Environmental impact on river ecosystems</li>
+                        <li>Displacement of communities and wildlife</li>
+                        <li>Dependent on water availability</li>
+                        <li>Potential for catastrophic dam failure</li>
+                        <li>Blocks fish migration routes</li>
+                        <li>Sediment buildup in reservoirs</li>
+                        <li>Long development and approval timeline</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hydro Energy Calculator -->
+        <section class="calculator-section">
+            <h2 style="color: #333; margin-bottom: 1rem;">🌊 Hydro Energy Calculator</h2>
+            <p>Calculate the potential hydroelectric power generation for your site!</p>
+            
+            <div class="calculator-inputs">
+                <div class="input-group">
+                    <label for="waterFlow">Water Flow Rate (m³/s)</label>
+                    <input type="number" id="waterFlow" placeholder="e.g., 50" min="0.1" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="head">Head Height (meters)</label>
+                    <input type="number" id="head" placeholder="e.g., 30" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="efficiency">Overall Efficiency (%)</label>
+                    <input type="number" id="efficiency" placeholder="e.g., 85" min="50" max="95" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="availability">Availability Factor (%)</label>
+                    <input type="number" id="availability" placeholder="e.g., 90" min="50" max="100" step="1">
+                </div>
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateHydroEnergy()">Calculate Hydro Power</button>
+            
+            <div class="calculator-result" id="hydroResult">
+                Enter all values above to see your hydro energy analysis
+            </div>
+        </section>
+
+        <!-- Environmental Impact -->
+        <section class="section">
+            <h2>Environmental Considerations</h2>
+            <p>Hydroelectric power presents both environmental benefits and challenges that must be carefully managed:</p>
+            
+            <h3>🌱 Positive Environmental Impacts</h3>
+            <p><strong>Carbon-Free Operation:</strong> Hydroelectric plants produce no greenhouse gas emissions during operation, making them crucial for climate change mitigation.</p>
+            
+            <p><strong>Water Management:</strong> Dams provide flood control, water supply for agriculture and communities, and help manage water resources during droughts.</p>
+            
+            <p><strong>Long-Term Benefits:</strong> With lifespans of 50-100+ years, hydroelectric facilities provide decades of clean energy with minimal ongoing environmental impact.</p>
+            
+            <h3>🐟 Environmental Challenges</h3>
+            <p><strong>Ecosystem Disruption:</strong> Large dams can alter river ecosystems, affect fish migration patterns, and change downstream water flow and temperature.</p>
+            
+            <p><strong>Sediment Management:</strong> Reservoirs trap sediments that would naturally flow downstream, potentially affecting downstream ecosystems and reservoir capacity.</p>
+            
+            <p><strong>Mitigation Measures:</strong> Modern hydroelectric projects include fish ladders, environmental flow releases, sediment management, and habitat restoration to minimize ecological impacts.</p>
+        </section>
+
+        <!-- Global Hydro Energy -->
+        <section class="section">
+            <h2>Global Hydroelectric Development</h2>
+            <p>Hydroelectric power remains the world's largest source of renewable electricity:</p>
+            
+            <h3>🌍 Leading Hydro Nations</h3>
+            <p><strong>China</strong> leads global hydroelectric capacity with over 370 GW installed, including the world's largest hydro plant, the Three Gorges Dam. <strong>Brazil, Canada, USA, and Russia</strong> also have substantial hydroelectric resources.</p>
+            
+            <h3>🇮🇳 India's Hydroelectric Potential</h3>
+            <p>India has an estimated hydroelectric potential of 148 GW, with current installed capacity of about 47 GW. Major projects include:</p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li><strong>Tehri Dam (Uttarakhand):</strong> 2,400 MW capacity</li>
+                <li><strong>Koyna Dam (Maharashtra):</strong> Historical importance and ongoing expansion</li>
+                <li><strong>Bhakra Nangal (Punjab/Himachal):</strong> Multi-state water and power project</li>
+                <li><strong>Small Hydro Development:</strong> Focus on projects under 25 MW capacity</li>
+            </ul>
+            
+            <h3>📈 Future Trends</h3>
+            <p><strong>Pumped Storage Growth:</strong> Increasing focus on pumped storage hydropower for grid stability and renewable energy integration.</p>
+            
+            <p><strong>Small Hydro Expansion:</strong> Development of small and micro-hydro projects for rural electrification and distributed generation.</p>
+            
+            <p><strong>Modernization Projects:</strong> Upgrading existing facilities with modern, more efficient turbines and digital control systems.</p>
+        </section>
+
+        <!-- Technology Innovation -->
+        <section class="section">
+            <h2>Innovation in Hydroelectric Technology</h2>
+            <p>The hydroelectric industry continues to innovate with new technologies and approaches:</p>
+            
+            <h3>🔬 Advanced Turbine Designs</h3>
+            <p><strong>Fish-Friendly Turbines:</strong> New turbine designs that allow fish to pass through safely, reducing environmental impact on aquatic ecosystems.</p>
+            
+            <p><strong>Variable Speed Technology:</strong> Advanced generator systems that optimize efficiency across varying water flow conditions.</p>
+            
+            <h3>💻 Digital Integration</h3>
+            <p><strong>Smart Grid Integration:</strong> Advanced control systems that integrate hydroelectric plants with smart grids for optimal power distribution.</p>
+            
+            <p><strong>Predictive Maintenance:</strong> IoT sensors and AI analytics predict equipment maintenance needs, reducing downtime and extending facility life.</p>
+            
+            <h3>🏗️ Construction Innovation</h3>
+            <p><strong>Modular Construction:</strong> Prefabricated components and modular design approaches reduce construction time and costs for small hydro projects.</p>
+            
+            <p><strong>Environmental Design:</strong> New dam designs that minimize environmental impact while maximizing energy generation and water management benefits.</p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="solar.html">Solar Energy</a>
+                <a href="wind.html">Wind Energy</a>
+                <a href="hydro.html">Hydro Energy</a>
+                <a href="biomass.html">Biomass Energy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p>&copy; 2025 SolarTech. Powering the future with renewable energy.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        });
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Hydro Energy Calculator
+        function calculateHydroEnergy() {
+            const waterFlow = parseFloat(document.getElementById('waterFlow').value); // m³/s
+            const head = parseFloat(document.getElementById('head').value); // meters
+            const efficiency = parseFloat(document.getElementById('efficiency').value); // %
+            const availability = parseFloat(document.getElementById('availability').value); // %
+            const resultDiv = document.getElementById('hydroResult');
+
+            if (!waterFlow || !head || !efficiency || !availability ||
+                waterFlow <= 0 || head <= 0 || efficiency <= 0 || availability <= 0) {
+                resultDiv.innerHTML = '⚠️ Please enter valid positive numbers for all fields';
+                return;
+            }
+
+            // Calculate theoretical power: P = ρ × g × Q × H
+            // Where ρ = 1000 kg/m³ (water density), g = 9.81 m/s² (gravity)
+            const theoreticalPower = 1000 * 9.81 * waterFlow * head; // Watts
+            
+            // Apply efficiency and convert to kW
+            const practicalPowerKW = (theoreticalPower * efficiency / 100) / 1000;
+            
+            // Calculate annual energy production
+            const hoursPerYear = 8760;
+            const actualHours = hoursPerYear * (availability / 100);
+            const annualEnergyMWh = practicalPowerKW * actualHours / 1000;
+            const annualEnergyKWh = annualEnergyMWh * 1000;
+
+            // Environmental impact
+            const co2Savings = annualEnergyKWh * 0.82; // kg CO2 per kWh
+            const treesEquivalent = co2Savings / 22;
+            const homesSupplied = annualEnergyKWh / 10000; // Average home: 10,000 kWh/year
+
+            // Economic estimates
+            const revenuePerMWh = 4500; // ₹4,500 per MWh (average in India)
+            const annualRevenue = annualEnergyMWh * revenuePerMWh;
+            const estimatedCost = practicalPowerKW * 100000; // ₹1 lakh per kW
+
+            resultDiv.innerHTML = `
+                <div style="text-align: left;">
+                    <h4 style="color: #00b4d8; margin-bottom: 1.5rem; text-align: center;">🌊 Hydro Power Analysis</h4>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #00b4d8;">${practicalPowerKW.toFixed(1)} kW</div>
+                            <div style="font-size: 0.9rem; color: #666;">Power Capacity</div>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #28a745;">${(efficiency).toFixed(1)}%</div>
+                            <div style="font-size: 0.9rem; color: #666;">System Efficiency</div>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #fd7e14;">${homesSupplied.toFixed(0)}</div>
+                            <div style="font-size: 0.9rem; color: #666;">Homes Supplied</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <h5 style="color: #333; margin-bottom: 1rem;">⚡ Energy Production:</h5>
+                            <p><strong>Power Output:</strong> ${practicalPowerKW.toFixed(1)} kW</p>
+                            <p><strong>Annual Energy:</strong> ${annualEnergyMWh.toFixed(1)} MWh</p>
+                            <p><strong>Capacity Factor:</strong> ${(availability).toFixed(1)}%</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #333; margin-bottom: 1rem;">💰 Economic Value:</h5>
+                            <p><strong>Annual Revenue:</strong> ₹${annualRevenue.toLocaleString()}</p>
+                            <p><strong>20-Year Revenue:</strong> ₹${(annualRevenue * 20).toLocaleString()}</p>
+                            <p><strong>Est. Project Cost:</strong> ₹${estimatedCost.toLocaleString()}</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #e8f5e8; border-radius: 10px;">
+                        <h5 style="color: #28a745; margin-bottom: 1rem;">🌱 Environmental Impact (Annual):</h5>
+                        <p><strong>CO₂ Avoided:</strong> ${co2Savings.toFixed(0)} kg</p>
+                        <p><strong>Tree Equivalent:</strong> ${treesEquivalent.toFixed(0)} trees planted</p>
+                        <p><strong>Clean Energy:</strong> ${annualEnergyMWh.toFixed(1)} MWh carbon-free electricity</p>
+                    </div>
+
+                    <div style="margin-top: 1rem; padding: 1rem; background: #fff3cd; border-radius: 10px; font-size: 0.9rem;">
+                        <strong>Note:</strong> This is a simplified calculation. Actual performance depends on site-specific factors, environmental regulations, and grid connection requirements.
+                    </div>
+                </div>
+            `;
+        }
+
+        // Animate elements on scroll
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.stat-card, .process-step, .type-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = elementTop < window.innerHeight - 100;
+                
+                if (elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.stat-card, .process-step, .type-card');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

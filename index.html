@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarTech - Power the Future with Renewable Energy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #28a745;
+            --secondary-color: #0077b6;
+            --accent-color: #f4c10f;
+            --light-bg: #ffffff;
+            --light-text: #333;
+            --card-bg: white;
+            --shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        body.dark-mode {
+            --light-bg: #1a1a1a;
+            --light-text: #f0f0f0;
+            --card-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            padding: 0.75rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            animation: slideDown 0.6s ease-out;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(40, 167, 69, 0.1);
+        }
+
+        body.dark-mode .navbar {
+            background: rgba(26, 26, 26, 0.97);
+            border-bottom: 1px solid rgba(40, 167, 69, 0.2);
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+            min-width: fit-content;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--light-text);
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #28a745, #0077b6);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-menu a:hover {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.08);
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.12);
+            font-weight: 600;
+        }
+
+        .nav-menu a.active::before {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .hamburger:hover {
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--light-text);
+            transition: 0.3s;
+            transform-origin: center;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* Dark Theme Toggle Button */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--light-text);
+            color: var(--light-text);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: rotate(20deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #0077b6 0%, #28a745 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(244, 193, 15, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 119, 182, 0.1) 0%, transparent 50%);
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+            font-weight: 700;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f4c10f 0%, #ff8500 100%);
+            color: #333;
+            box-shadow: 0 10px 30px rgba(244, 193, 15, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--light-text);
+        }
+
+        /* Renewable Energy Types */
+        .energy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .energy-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .energy-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(40, 167, 69, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .energy-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(40, 167, 69, 0.2);
+        }
+
+        .energy-card:hover::before {
+            opacity: 1;
+        }
+
+        .energy-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .energy-card:hover .energy-icon {
+            font-size: 3.5rem;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .solar { color: #f4c10f; }
+        .wind { color: #0077b6; }
+        .hydro { color: #00b4d8; }
+        .biomass { color: #28a745; }
+
+        /* Energy Card Links */
+        .energy-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .energy-card h3 {
+            cursor: pointer;
+        }
+
+        /* Solar Calculator */
+        .calculator {
+            background: linear-gradient(135deg, #f4c10f 0%, #ff8500 100%);
+            color: white;
+            padding: 3rem 0;
+            margin: 3rem 0;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(244, 193, 15, 0.3);
+        }
+
+        .calculator::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .calculator-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .calculator h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .calc-input {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .calc-input input {
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            width: 200px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .calc-input input:focus {
+            outline: none;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .calc-result {
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slideInUp 0.6s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Quiz Section */
+        .quiz {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 3rem 0;
+            margin: 3rem 0;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .quiz {
+            background: linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%);
+        }
+
+        .quiz::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(40, 167, 69, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 119, 182, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .quiz-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .question {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+            animation: slideInUp 0.6s ease-out;
+            border-left: 5px solid #28a745;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .option {
+            padding: 1rem;
+            background: #f8f9fa;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .option {
+            background: #3a3a3a;
+            color: var(--light-text);
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .option:hover {
+            border-color: #28a745;
+            background: #e8f5e8;
+            transform: translateX(5px);
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+        }
+
+        .score {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #28a745;
+            margin-top: 2rem;
+            animation: slideInUp 0.6s ease-out;
+            padding: 1.5rem;
+            background: rgba(40, 167, 69, 0.1);
+            border-radius: 15px;
+            border-left: 4px solid #28a745;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 50%, #1a1a1a 100%);
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #28a745, transparent);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #28a745;
+            transition: width 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #28a745;
+        }
+
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        /* Scroll Animation Trigger */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.1);
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            body.dark-mode .nav-menu {
+                background-color: #1a1a1a;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+
+            .nav-menu a::before {
+                display: none;
+            }
+
+            .nav-menu a:hover {
+                background: rgba(40, 167, 69, 0.1);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .calc-input input {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🌞 SolarTech</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="solar.html">Solar Energy</a></li>
+                <li><a href="wind.html">Wind</a></li>
+                <li><a href="hydro.html">Hydro</a></li>
+                <li><a href="biomass.html">Biomass</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Power the Future with Renewable Energy</h1>
+            <p>Discover the potential of solar energy and join the sustainable revolution that's transforming our world</p>
+            <div class="cta-buttons">
+                <a href="#about" class="btn btn-primary">Learn More</a>
+                <a href="#solar" class="btn btn-secondary">Explore Solar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Renewable Energy -->
+    <section id="about" class="section">
+        <h2>Types of Renewable Energy</h2>
+        <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+            Renewable energy comes from natural sources that are constantly replenished. These clean energy sources are key to reducing carbon emissions and creating a sustainable future.
+        </p>
+        
+        <div class="energy-grid" >
+            <div class="energy-card" onclick="window.location.href='solar.html'">
+                <div class="energy-icon solar">☀️</div>
+                <h3>Solar Energy</h3>
+                <p>Harness the power of sunlight through photovoltaic panels and thermal systems to generate clean electricity.</p>
+            </div>
+            <div class="energy-card" onclick="window.location.href='wind.html'">
+                <div class="energy-icon wind">💨</div>
+                <h3>Wind Energy</h3>
+                <p>Convert wind power into electricity using modern turbines, providing clean energy for millions.</p>
+            </div>
+            <div class="energy-card" onclick="window.location.href='hydro.html'">
+                <div class="energy-icon hydro">🌊</div>
+                <h3>Hydro Energy</h3>
+                <p>Generate power from flowing water through dams and river systems for reliable, clean electricity.</p>
+            </div>
+            <div class="energy-card" onclick="window.location.href='biomass.html'">
+                <div class="energy-icon biomass">🌱</div>
+                <h3>Biomass Energy</h3>
+                <p>Transform organic materials into energy through sustainable processes, reducing waste and emissions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solar Calculator -->
+    <section id="calculator" class="section">
+        <div class="calculator">
+            <div class="calculator-content">
+                <h3>🔌 Solar Energy Calculator</h3>
+                <p>Calculate how much energy your solar panels can produce!</p>
+                
+                <div class="calc-input">
+                    <div class="input-group">
+                        <label>Panel Watts:</label>
+                        <input type="number" id="watts" placeholder="Enter watts (e.g., 300)" min="1">
+                    </div>
+                    <div class="input-group">
+                        <label>Sun Hours/Day:</label>
+                        <input type="number" id="sunHours" placeholder="Enter hours (e.g., 5)" min="1" max="12" step="0.1">
+                    </div>
+                    <button class="btn btn-secondary" onclick="calculateEnergy()">Calculate Energy</button>
+                </div>
+                
+                <div class="calc-result" id="calcResult">
+                    Enter values above to see your energy production estimate
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="section">
+        <div class="quiz">
+            <div class="quiz-content">
+                <h3>🧠 Renewable Energy Quiz</h3>
+                <p>Test your knowledge about renewable energy!</p>
+                
+                <div class="question" id="question1">
+                    <h4>Which renewable energy source is most abundant?</h4>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, false)">Wind Energy</div>
+                        <div class="option" onclick="selectAnswer(this, true)">Solar Energy</div>
+                        <div class="option" onclick="selectAnswer(this, false)">Hydro Energy</div>
+                        <div class="option" onclick="selectAnswer(this, false)">Biomass</div>
+                    </div>
+                </div>
+
+                <div class="question" id="question2">
+                    <h4>What percentage of electricity comes from renewables globally (approx.)?</h4>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, false)">15%</div>
+                        <div class="option" onclick="selectAnswer(this, false)">20%</div>
+                        <div class="option" onclick="selectAnswer(this, true)">30%</div>
+                        <div class="option" onclick="selectAnswer(this, false)">40%</div>
+                    </div>
+                </div>
+
+                <div class="question" id="question3">
+                    <h4>Solar panels work by converting sunlight into:</h4>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(this, false)">Heat energy only</div>
+                        <div class="option" onclick="selectAnswer(this, true)">Electrical energy</div>
+                        <div class="option" onclick="selectAnswer(this, false)">Chemical energy</div>
+                        <div class="option" onclick="selectAnswer(this, false)">Mechanical energy</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="showScore()">Show My Score</button>
+                <div class="score" id="quizScore"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#solar">Solar Energy</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#quiz">Quiz</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p>&copy; 2025 SolarTech. Powering the future with renewable energy.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme preference or default to light mode
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            
+            // Update button icon
+            themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+            
+            // Save preference
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        });
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 70; // Account for fixed navbar
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Solar Calculator
+        function calculateEnergy() {
+            const watts = parseFloat(document.getElementById('watts').value);
+            const sunHours = parseFloat(document.getElementById('sunHours').value);
+            const resultDiv = document.getElementById('calcResult');
+
+            if (!watts || !sunHours || watts <= 0 || sunHours <= 0) {
+                resultDiv.innerHTML = '⚠️ Please enter valid positive numbers for both fields';
+                return;
+            }
+
+            // Calculate daily energy production (kWh)
+            const dailyKwh = (watts * sunHours) / 1000;
+            const monthlyKwh = dailyKwh * 30;
+            const yearlyKwh = dailyKwh * 365;
+
+            // Estimate CO2 savings (approximately 0.4 kg CO2 per kWh)
+            const co2Savings = yearlyKwh * 0.4;
+
+            resultDiv.innerHTML = `
+                <div>
+                    <h4>🔋 Your Solar Energy Production:</h4>
+                    <p><strong>Daily:</strong> ${dailyKwh.toFixed(2)} kWh</p>
+                    <p><strong>Monthly:</strong> ${monthlyKwh.toFixed(2)} kWh</p>
+                    <p><strong>Yearly:</strong> ${yearlyKwh.toFixed(2)} kWh</p>
+                    <p><strong>CO₂ Saved/Year:</strong> ${co2Savings.toFixed(1)} kg</p>
+                </div>
+            `;
+        }
+
+        // Quiz functionality
+        let quizAnswers = {
+            correct: 0,
+            total: 3,
+            answers: []
+        };
+
+        function selectAnswer(option, isCorrect) {
+            // Remove previous selections in this question
+            const question = option.closest('.question');
+            question.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Select current option
+            option.classList.add('selected');
+
+            // Store answer
+            const questionId = question.id;
+            quizAnswers.answers[questionId] = isCorrect;
+        }
+
+        function showScore() {
+            const answeredQuestions = Object.keys(quizAnswers.answers).length;
+            
+            if (answeredQuestions < quizAnswers.total) {
+                document.getElementById('quizScore').innerHTML = 
+                    `⚠️ Please answer all ${quizAnswers.total} questions first!`;
+                return;
+            }
+
+            // Calculate score
+            const correct = Object.values(quizAnswers.answers).filter(answer => answer === true).length;
+            const percentage = Math.round((correct / quizAnswers.total) * 100);
+
+            let message = '';
+            if (percentage >= 80) {
+                message = '🌟 Excellent! You\'re a renewable energy expert!';
+            } else if (percentage >= 60) {
+                message = '👍 Good job! Keep learning about renewable energy!';
+            } else {
+                message = '📚 Keep studying! Renewable energy is fascinating!';
+            }
+
+            document.getElementById('quizScore').innerHTML = 
+                `🎯 Your Score: ${correct}/${quizAnswers.total} (${percentage}%)<br>${message}`;
+        }
+
+        // Add some interactive animations on scroll
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.energy-card, .question');
+            cards.forEach((card, index) => {
+                const cardTop = card.getBoundingClientRect().top;
+                const cardVisible = cardTop < window.innerHeight - 100;
+                
+                if (cardVisible && !card.classList.contains('visible')) {
+                    card.classList.add('visible');
+                    card.style.animationDelay = `${index * 0.1}s`;
+                }
+            });
+
+            // Parallax effect for hero
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                const scrollY = window.scrollY;
+                hero.style.backgroundPosition = `0 ${scrollY * 0.5}px`;
+            }
+        });
+
+        // Initialize card animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.energy-card, .question');
+            cards.forEach(card => {
+                card.classList.add('scroll-animate');
+            });
+
+            // Add staggered animation
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // Animate section titles
+            const titles = document.querySelectorAll('section h2');
+            titles.forEach(title => {
+                title.style.animation = 'fadeInUp 0.8s ease-out forwards';
+            });
+        });
+
+        // Mouse move parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero');
+            if (hero && window.scrollY < window.innerHeight) {
+                const moveX = (e.clientX / window.innerWidth) * 20;
+                const moveY = (e.clientY / window.innerHeight) * 20;
+                hero.style.backgroundPosition = `${moveX}px ${moveY}px`;
+            }
+        });
+
+        // Add ripple effect to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.pointerEvents = 'none';
+                
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                this.appendChild(ripple);
+            });
+        });
+
+        // Ripple animation keyframes (add to CSS via JavaScript if needed)
+        if (!document.getElementById('rippleStyles')) {
+            const style = document.createElement('style');
+            style.id = 'rippleStyles';
+            style.innerHTML = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biomass Energy - SolarTech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--light-text);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        :root {
+            --primary-color: #28a745;
+            --secondary-color: #0077b6;
+            --accent-color: #28a745;
+            --light-bg: #ffffff;
+            --light-text: #333;
+            --card-bg: white;
+            --shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        body.dark-mode {
+            --light-bg: #1a1a1a;
+            --light-text: #f0f0f0;
+            --card-bg: #2d2d2d;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            padding: 0.75rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(40, 167, 69, 0.1);
+        }
+
+        body.dark-mode .navbar {
+            background: rgba(26, 26, 26, 0.97);
+            border-bottom: 1px solid rgba(40, 167, 69, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+            min-width: fit-content;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--light-text);
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-menu a:hover {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.08);
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.12);
+            font-weight: 600;
+        }
+
+        .nav-menu a.active::before {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .hamburger:hover {
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--light-text);
+            transition: 0.3s;
+            transform-origin: center;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* Dark Theme Toggle Button */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--light-text);
+            color: var(--light-text);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: rotate(20deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 65vh;
+            background: linear-gradient(135deg, #28a745 0%, #34ce57 50%, #20c997 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g opacity="0.1" fill="white"><circle cx="20" cy="30" r="2"/><circle cx="80" cy="20" r="1.5"/><circle cx="60" cy="70" r="2.5"/><path d="M10,50 Q30,30 50,50 T90,50" stroke="white" fill="none" stroke-width="1"/><path d="M15,80 Q25,60 35,80" stroke="white" fill="none" stroke-width="1"/></g></svg>');
+            animation: floatPattern 20s ease-in-out infinite;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: heroSlideUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            animation: heroSlideUp 1s ease-out 0.3s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            animation: heroSlideUp 1s ease-out 0.6s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        .breadcrumb-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: #28a745;
+        }
+
+        /* Content */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #28a745;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .section h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #28a745, #20c997);
+            border-radius: 3px;
+        }
+
+        .section h3 {
+            font-size: 1.8rem;
+            margin: 2.5rem 0 1.5rem;
+            color: #333;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 4rem 3rem;
+            border-radius: 25px;
+            margin: 4rem 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            margin-top: 2rem;
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 450px;
+            border-radius: 20px;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder::before {
+            content: '🎬';
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .video-placeholder h3 {
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Statistics Showcase */
+        .stats-showcase {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 4rem 2rem;
+            border-radius: 25px;
+            margin: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(40, 167, 69, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transition: transform 0.5s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(40, 167, 69, 0.4);
+        }
+
+        .stat-card:hover::before {
+            transform: translate(25%, 25%);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Process Showcase - Same styling as other showcase sections */
+        .process-showcase {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 4rem 2rem;
+            border-radius: 25px;
+            margin: 4rem 0;
+        }
+
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .process-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-left: 6px solid #28a745;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .process-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .process-number {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .process-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .process-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Biomass Sources */
+        .sources-showcase {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 4rem 2rem;
+            border-radius: 25px;
+            margin: 4rem 0;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .source-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .source-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+
+        .source-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .source-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            filter: grayscale(0.3);
+            transition: filter 0.3s ease;
+        }
+
+        .source-card:hover .source-icon {
+            filter: grayscale(0);
+        }
+
+        .source-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .source-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1.5rem;
+        }
+
+        .source-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+        }
+
+        .source-list li::before {
+            content: '🌿';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+        }
+
+        /* Advantages vs Disadvantages */
+        .comparison-section {
+            background: white;
+            padding: 4rem 0;
+            margin: 0 24rem;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .pros-card, .cons-card {
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .pros-card {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .cons-card {
+            background: linear-gradient(135deg, #dc3545, #fd7e14);
+            color: white;
+        }
+
+        .comparison-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .comparison-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .comparison-list li {
+            margin-bottom: 1rem;
+            padding-left: 2.5rem;
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .pros-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: rgba(255,255,255,0.2);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .cons-card li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: rgba(255,255,255,0.2);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Interactive Calculator */
+        .calculator-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 4rem 3rem;
+            border-radius: 25px;
+            margin: 4rem 24rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .calculator-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .calculator-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .input-group {
+            text-align: left;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #28a745;
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .calculate-btn:hover {
+            background: linear-gradient(135deg, #1e7e34, #17a2b8);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(40, 167, 69, 0.4);
+        }
+
+        .calculator-result {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #333, #444);
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: #28a745;
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes heroSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatPattern {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.1);
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            body.dark-mode .nav-menu {
+                background-color: #1a1a1a;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+
+            .nav-menu a::before {
+                display: none;
+            }
+
+            .nav-menu a:hover {
+                background: rgba(40, 167, 69, 0.1);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .comparison-showcase .comparison-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .calculator-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-flow {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+
+
+      /* application section */
+
+
+
+
+    
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .video-section, .calculator-section {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🌞 SolarTech</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="solar.html">Solar Energy</a></li>
+                <li><a href="wind.html">Wind Energy</a></li>
+                <li><a href="hydro.html">Hydro Energy</a></li>
+                <li><a href="biomass.html" class="active">Biomass Energy</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🌱 Biomass Energy</h1>
+            <p>Transform organic waste into clean, sustainable power for a greener tomorrow</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">10%</span>
+                    <span class="hero-stat-label">Global Energy Supply</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">2.5B</span>
+                    <span class="hero-stat-label">People Using Biomass</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">132GW</span>
+                    <span class="hero-stat-label">Global Capacity</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-content">
+            <a href="index.html">Home</a> / <a href="about.html">About</a> / <span>Biomass Energy</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Introduction Section -->
+        <section class="section">
+            <h2>What is Biomass Energy?</h2>
+            <p>Biomass energy represents one of humanity's oldest and most versatile renewable energy sources. It harnesses the power stored in organic materials - from wood and agricultural residues to dedicated energy crops and organic waste. Through photosynthesis, plants capture and store solar energy, which can later be released through various conversion processes to generate heat, electricity, and biofuels.</p>
+            
+            <p>What makes biomass particularly valuable is its carbon-neutral potential. When managed sustainably, the CO₂ released during biomass combustion is offset by the CO₂ absorbed during plant growth, creating a balanced carbon cycle. This renewable resource offers a reliable, dispatchable energy solution that can complement intermittent renewables like solar and wind power.</p>
+
+            <p>Today, biomass energy serves approximately 2.5 billion people worldwide and contributes roughly 10% of global energy supply. From traditional wood-burning stoves in rural communities to advanced biogas plants and modern biomass power stations, this technology spans the spectrum from basic energy needs to sophisticated industrial applications.</p>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2 style="color: #333; margin-bottom: 1rem;">📹 Understanding Biomass Energy</h2>
+            <p style="margin-bottom: 2rem; color: #666; font-size: 1.1rem;">Discover how organic materials are transformed into clean, renewable energy</p>
+            
+            <div class="video-container">
+                <video width="100%" height="auto" controls style="border-radius: 20px; display: block; width: 100%; height: auto;">
+                    <source src="videos/biomass.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
+        <!-- Statistics Showcase -->
+        <div class="stats-showcase">
+            <h2 style="text-align: center; color: #333; margin-bottom: 2rem;">Biomass Energy by the Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">132</span>
+                    <span class="stat-label">GW Global Biomass Capacity</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2.3%</span>
+                    <span class="stat-label">Global Electricity from Biomass</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">55</span>
+                    <span class="stat-label">EJ Annual Biomass Energy Use</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">90%</span>
+                    <span class="stat-label">Waste Reduction Potential</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Process Section -->
+        <section class="process-section">
+            <h2>Biomass Energy Conversion Process</h2>
+            <p>Biomass energy conversion involves sophisticated processes that transform organic materials into usable energy forms. Each step is optimized to maximize energy output while minimizing environmental impact:</p>
+
+            <div class="process-flow">
+                <div class="process-card">
+                    <div class="process-number">1</div>
+                    <h4>Forest & Wood Resources</h4>
+                    <p>Sustainably harvested wood materials and forest residues that provide consistent, high-energy biomass feedstock for power generation and heating applications.</p>
+                    <ul class="source-list">
+                        <li>Timber harvesting residues</li>
+                        <li>Sawmill and lumber waste</li>
+                        <li>Wood chips and pellets</li>
+                        <li>Tree pruning and thinning materials</li>
+                        <li>Dedicated energy forestry</li>
+                    </ul>
+                </div>
+                <div class="source-card">
+                    <span class="source-icon">🌾</span>
+                    <h4>Agricultural Residues</h4>
+                    <p>Abundant crop residues and agricultural byproducts that would otherwise be burned in fields or left to decompose, now converted into valuable energy.</p>
+                    <ul class="source-list">
+                        <li>Rice husks and wheat straw</li>
+                        <li>Corn cobs and sugarcane bagasse</li>
+                        <li>Cotton stalks and groundnut shells</li>
+                        <li>Coconut coir and palm residues</li>
+                        <li>Fruit processing waste</li>
+                    </ul>
+                </div>
+                <div class="source-card">
+                    <span class="source-icon">🌱</span>
+                    <h4>Energy Crops</h4>
+                    <p>Fast-growing plants specifically cultivated for energy production, offering high yields and optimal energy characteristics for various conversion processes.</p>
+                    <ul class="source-list">
+                        <li>Switchgrass and miscanthus</li>
+                        <li>Short-rotation willow and poplar</li>
+                        <li>Jatropha for biodiesel production</li>
+                        <li>Algae biomass cultivation</li>
+                        <li>Energy sorghum varieties</li>
+                    </ul>
+                </div>
+                <div class="source-card">
+                    <span class="source-icon">♻️</span>
+                    <h4>Organic Waste Streams</h4>
+                    <p>Municipal, industrial, and agricultural organic waste materials converted into energy, providing dual benefits of waste management and renewable energy generation.</p>
+                    <ul class="source-list">
+                        <li>Municipal solid organic waste</li>
+                        <li>Food processing industry waste</li>
+                        <li>Animal manure and slurry</li>
+                        <li>Sewage treatment plant sludge</li>
+                        <li>Landfill gas capture systems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Section -->
+        <section class="comparison-section">
+            <h2>Biomass Energy: Comprehensive Analysis</h2>
+            <div class="comparison-container">
+                <div class="pros-card">
+                    <h3 class="comparison-title">
+                        <span>✅</span>
+                        Key Advantages
+                    </h3>
+                    <ul class="comparison-list">
+                        <li>Carbon-neutral energy source when sustainably managed</li>
+                        <li>Converts waste materials into valuable energy resources</li>
+                        <li>Provides reliable, dispatchable power on demand</li>
+                        <li>Supports rural economic development and job creation</li>
+                        <li>Reduces methane emissions from decomposing organic waste</li>
+                        <li>Can provide both electricity and heat simultaneously</li>
+                        <li>Uses existing agricultural and forestry infrastructure</li>
+                        <li>Technology is mature and commercially proven</li>
+                        <li>Helps achieve energy independence and security</li>
+                    </ul>
+                </div>
+                <div class="cons-card">
+                    <h3 class="comparison-title">
+                        <span>⚠️</span>
+                        Key Challenges
+                    </h3>
+                    <ul class="comparison-list">
+                        <li>Lower energy density compared to fossil fuels</li>
+                        <li>High transportation and storage costs for bulky materials</li>
+                        <li>Potential competition with food production for land use</li>
+                        <li>Air quality concerns without proper emission controls</li>
+                        <li>Seasonal availability and weather-dependent supply</li>
+                        <li>Requires sustainable resource management practices</li>
+                        <li>Higher labor intensity than other renewable technologies</li>
+                        <li>May require significant water for processing in some applications</li>
+                        <li>Need for consistent feedstock supply chain management</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Calculator -->
+        <section class="calculator-section">
+            <h2 class="calculator-title">🧮 Biomass Energy Calculator</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #666;">Calculate the energy potential and environmental benefits of different biomass sources</p>
+            
+            <div class="calculator-inputs">
+                <div class="input-group">
+                    <label for="biomassType">Select Biomass Type</label>
+                    <select id="biomassType">
+                        <option value="">Choose biomass source...</option>
+                        <option value="18">Wood Pellets (18 MJ/kg)</option>
+                        <option value="15">Wood Chips (15 MJ/kg)</option>
+                        <option value="16">Sugarcane Bagasse (16 MJ/kg)</option>
+                        <option value="14">Wheat Straw (14 MJ/kg)</option>
+                        <option value="12">Rice Husks (12 MJ/kg)</option>
+                        <option value="10">Municipal Organic Waste (10 MJ/kg)</option>
+                        <option value="13">Corn Residues (13 MJ/kg)</option>
+                        <option value="17">Energy Crops (17 MJ/kg)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="biomassAmount">Annual Biomass Quantity (tons)</label>
+                    <input type="number" id="biomassAmount" placeholder="e.g., 2000" min="1" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="conversionEfficiency">Conversion Efficiency (%)</label>
+                    <input type="number" id="conversionEfficiency" placeholder="e.g., 30" min="15" max="45" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="operatingHours">Annual Operating Hours</label>
+                    <input type="number" id="operatingHours" placeholder="e.g., 7500" min="2000" max="8760" step="100">
+                </div>
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateBiomassEnergy()">
+                🔍 Calculate Energy Potential
+            </button>
+            
+            <div class="calculator-result" id="biomassResult">
+                <p style="color: #666; font-size: 1.1rem;">Select biomass type and enter values to see comprehensive energy analysis including power generation, environmental benefits, and economic potential.</p>
+            </div>
+        </section>
+
+        <!-- Applications & Future -->
+        <section class="section">
+            <h2>Applications & Future Outlook</h2>
+            
+            <h3>🏭 Current Applications</h3>
+            <p><strong>Power Generation:</strong> Large-scale biomass power plants generate electricity for the grid, with capacities ranging from small community installations to major industrial facilities exceeding 100 MW.</p>
+            
+            <p><strong>Combined Heat & Power (CHP):</strong> Integrated systems that simultaneously produce electricity and useful heat for industrial processes, district heating, or commercial applications, achieving overall efficiencies of 80-90%.</p>
+            
+            <p><strong>Transportation Biofuels:</strong> Conversion of biomass into ethanol, biodiesel, and advanced biofuels for aviation and marine applications, reducing greenhouse gas emissions in the transportation sector.</p>
+            
+            <p><strong>Industrial Heat:</strong> Direct combustion of biomass for process heat in industries such as pulp and paper, food processing, and manufacturing, replacing fossil fuel boilers.</p>
+            
+            <h3>🔬 Emerging Technologies</h3>
+            <p><strong>Advanced Gasification:</strong> Next-generation gasification systems producing clean syngas for power generation, chemical production, and synthetic fuel manufacturing with higher efficiencies and lower emissions.</p>
+            
+            <p><strong>Algae Biotechnology:</strong> Cultivation of microalgae in bioreactors for high-yield biofuel production, offering potential energy densities superior to traditional biomass sources without land use competition.</p>
+            
+            <p><strong>Torrefaction Technology:</strong> Thermal pretreatment process that produces bio-coal with improved energy density, water resistance, and storage characteristics comparable to fossil coal.</p>
+            
+            <h3>🌍 Global Market Trends</h3>
+            <p>The global biomass energy market is experiencing robust growth, driven by supportive policies, technological improvements, and increasing demand for renewable energy. Key trends include:</p>
+            
+            <p><strong>Sustainable Certification:</strong> Development of comprehensive sustainability standards ensuring responsible sourcing and carbon accounting throughout the biomass supply chain.</p>
+            
+            <p><strong>Integrated Biorefineries:</strong> Multi-product facilities that process biomass into various energy products, chemicals, and materials, maximizing economic value and resource utilization.</p>
+            
+            <p><strong>Carbon Markets Integration:</strong> Growing recognition of biomass energy's role in carbon removal and storage, creating additional revenue streams through carbon credit mechanisms.</p>
+        </section>
+
+        <!-- India Focus -->
+        <section class="section">
+            <h2>Biomass Energy in India</h2>
+            <p>India possesses enormous biomass energy potential, with an estimated 25,000 MW capacity available from agricultural residues alone. The country generates approximately 500 million tons of biomass annually, making it one of the world's largest biomass resource bases.</p>
+            
+            <h3>🇮🇳 Key Initiatives</h3>
+            <p><strong>National Bioenergy Program:</strong> Government target to achieve 10,000 MW of biomass power capacity by 2030, with specific focus on agricultural residue utilization and rural electrification.</p>
+            
+            <p><strong>Regional Success Stories:</strong></p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li><strong>Punjab & Haryana:</strong> Rice straw power plants addressing stubble burning issues while generating clean electricity</li>
+                <li><strong>Uttar Pradesh:</strong> Network of sugarcane bagasse cogeneration facilities supporting sugar industry sustainability</li>
+                <li><strong>Tamil Nadu:</strong> Rice husk gasification plants providing distributed rural power generation</li>
+                <li><strong>Karnataka:</strong> Municipal waste-to-energy facilities managing urban organic waste streams</li>
+            </ul>
+            
+            <h3>📈 Economic Impact</h3>
+            <p>Biomass energy development in India supports rural livelihoods by providing additional income sources for farmers through crop residue sales. It also reduces import dependence on fossil fuels and creates employment opportunities in collection, processing, and plant operations, particularly benefiting rural communities.</p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="solar.html">Solar Energy</a>
+                <a href="wind.html">Wind Energy</a>
+                <a href="hydro.html">Hydro Energy</a>
+                <a href="biomass.html">Biomass Energy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p>&copy; 2025 SolarTech. Powering the future with renewable energy.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        
+        // Check for saved theme preference or default to 'light'
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+        
+        // Toggle theme
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isThemeDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isThemeDark ? 'dark' : 'light');
+            themeToggle.textContent = isThemeDark ? '☀️' : '🌙';
+        });
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            // Animate hamburger
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Enhanced Biomass Energy Calculator
+        function calculateBiomassEnergy() {
+            const energyContent = parseFloat(document.getElementById('biomassType').value); // MJ/kg
+            const biomassAmount = parseFloat(document.getElementById('biomassAmount').value); // tons/year
+            const efficiency = parseFloat(document.getElementById('conversionEfficiency').value); // %
+            const operatingHours = parseFloat(document.getElementById('operatingHours').value); // hours/year
+            const resultDiv = document.getElementById('biomassResult');
+
+            // Validation
+            if (!energyContent || !biomassAmount || !efficiency || !operatingHours ||
+                biomassAmount <= 0 || efficiency <= 0 || operatingHours <= 0) {
+                resultDiv.innerHTML = `
+                    <div style="text-align: center; color: #dc3545;">
+                        <h4>⚠️ Input Required</h4>
+                        <p>Please select biomass type and enter valid values for all fields to calculate energy potential.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Energy calculations
+            const totalEnergyMJ = biomassAmount * 1000 * energyContent; // MJ/year
+            const totalEnergyKWh = totalEnergyMJ * 0.2778; // Convert MJ to kWh
+            const usableEnergyKWh = totalEnergyKWh * (efficiency / 100);
+            const powerCapacityKW = usableEnergyKWh / operatingHours;
+            const dailyEnergyKWh = usableEnergyKWh / 365;
+            const monthlyEnergyKWh = usableEnergyKWh / 12;
+
+            // Environmental impact
+            const co2Avoided = usableEnergyKWh * 0.85; // kg CO2 per kWh avoided
+            const treesEquivalent = co2Avoided / 22; // Trees planted equivalent
+            const wasteProcessed = biomassAmount; // Tons of waste processed
+            const methaneReduced = biomassAmount * 0.5; // Estimated methane reduction (tons CO2eq)
+
+            // Economic analysis
+            const electricityRevenue = usableEnergyKWh * 4.8; // ₹4.8 per kWh
+            const wasteManagementValue = biomassAmount * 1500; // ₹1,500/ton waste management value
+            const carbonCreditValue = co2Avoided * 25; // ₹25 per ton CO2 (estimated carbon price)
+            const totalAnnualBenefit = electricityRevenue + wasteManagementValue + carbonCreditValue;
+
+            // Cost estimates
+            const capitalCost = powerCapacityKW * 75000; // ₹75,000 per kW for biomass plants
+            const operatingCost = usableEnergyKWh * 1.2; // ₹1.2 per kWh operating cost
+            const netAnnualBenefit = totalAnnualBenefit - operatingCost;
+            const paybackPeriod = capitalCost / netAnnualBenefit;
+
+            // Homes supplied calculation
+            const homesSupplied = usableEnergyKWh / 3500; // Average Indian home: 3,500 kWh/year
+
+            resultDiv.innerHTML = `
+                <div style="text-align: left; max-width: 100%;">
+                    <h3 style="color: #28a745; margin-bottom: 2rem; text-align: center; font-size: 1.8rem;">
+                        🌱 Comprehensive Biomass Energy Analysis
+                    </h3>
+                    
+                    <!-- Key Metrics Dashboard -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                        <div style="background: linear-gradient(135deg, #28a745, #20c997); color: white; padding: 1.5rem; border-radius: 15px; text-align: center; box-shadow: 0 8px 20px rgba(40,167,69,0.3);">
+                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">${powerCapacityKW.toFixed(1)}</div>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">kW Power Capacity</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #17a2b8, #20c997); color: white; padding: 1.5rem; border-radius: 15px; text-align: center; box-shadow: 0 8px 20px rgba(23,162,184,0.3);">
+                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">${(efficiency).toFixed(0)}%</div>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">Conversion Efficiency</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #fd7e14, #ffc107); color: white; padding: 1.5rem; border-radius: 15px; text-align: center; box-shadow: 0 8px 20px rgba(253,126,20,0.3);">
+                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">${Math.round(homesSupplied)}</div>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">Homes Powered</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #6f42c1, #e83e8c); color: white; padding: 1.5rem; border-radius: 15px; text-align: center; box-shadow: 0 8px 20px rgba(111,66,193,0.3);">
+                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">${paybackPeriod.toFixed(1)}</div>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">Years Payback</div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Analysis Grid -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                        <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; border-left: 5px solid #28a745;">
+                            <h4 style="color: #28a745; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                ⚡ Energy Production Analysis
+                            </h4>
+                            <div style="space-y: 0.8rem;">
+                                <p><strong>Daily Output:</strong> ${dailyEnergyKWh.toFixed(1)} kWh</p>
+                                <p><strong>Monthly Output:</strong> ${monthlyEnergyKWh.toFixed(1)} kWh</p>
+                                <p><strong>Annual Output:</strong> ${(usableEnergyKWh/1000).toFixed(1)} MWh</p>
+                                <p><strong>Capacity Factor:</strong> ${((usableEnergyKWh/(powerCapacityKW*8760))*100).toFixed(1)}%</p>
+                                <p><strong>Biomass Consumption:</strong> ${biomassAmount.toLocaleString()} tons/year</p>
+                            </div>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; border-left: 5px solid #17a2b8;">
+                            <h4 style="color: #17a2b8; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                💰 Economic Benefits Analysis
+                            </h4>
+                            <div style="space-y: 0.8rem;">
+                                <p><strong>Electricity Revenue:</strong> ₹${electricityRevenue.toLocaleString()}/year</p>
+                                <p><strong>Waste Management Value:</strong> ₹${wasteManagementValue.toLocaleString()}/year</p>
+                                <p><strong>Carbon Credit Potential:</strong> ₹${carbonCreditValue.toLocaleString()}/year</p>
+                                <p><strong>Total Annual Revenue:</strong> ₹${totalAnnualBenefit.toLocaleString()}</p>
+                                <p><strong>Net Annual Profit:</strong> ₹${netAnnualBenefit.toLocaleString()}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Environmental Impact Section -->
+                    <div style="background: linear-gradient(135deg, #e8f5e8, #d4edda); padding: 2rem; border-radius: 15px; margin: 2rem 0;">
+                        <h4 style="color: #155724; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            🌍 Environmental Impact (Annual)
+                        </h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem; color: #28a745; font-weight: bold;">${(co2Avoided/1000).toFixed(1)}t</div>
+                                <div style="font-size: 0.9rem; color: #155724;">CO₂ Emissions Avoided</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem; color: #28a745; font-weight: bold;">${Math.round(treesEquivalent)}</div>
+                                <div style="font-size: 0.9rem; color: #155724;">Trees Planted Equivalent</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem; color: #28a745; font-weight: bold;">${wasteProcessed.toLocaleString()}t</div>
+                                <div style="font-size: 0.9rem; color: #155724;">Organic Waste Processed</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem; color: #28a745; font-weight: bold;">${methaneReduced.toFixed(1)}t</div>
+                                <div style="font-size: 0.9rem; color: #155724;">Methane Emissions Reduced</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Investment Summary -->
+                    <div style="background: #fff3cd; padding: 2rem; border-radius: 15px; border-left: 5px solid #ffc107;">
+                        <h4 style="color: #856404; margin-bottom: 1rem;">📊 Investment Summary</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <p><strong>Estimated Capital Cost:</strong> ₹${capitalCost.toLocaleString()}</p>
+                                <p><strong>Annual Operating Cost:</strong> ₹${operatingCost.toLocaleString()}</p>
+                                <p><strong>Payback Period:</strong> ${paybackPeriod.toFixed(1)} years</p>
+                            </div>
+                            <div>
+                                <p><strong>20-Year Net Benefit:</strong> ₹${(netAnnualBenefit * 20).toLocaleString()}</p>
+                                <p><strong>Return on Investment:</strong> ${((netAnnualBenefit/capitalCost)*100).toFixed(1)}% per year</p>
+                                <p><strong>Project Lifecycle:</strong> 20-25 years</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: #e9ecef; border-radius: 10px; font-size: 0.9rem; color: #6c757d;">
+                        <strong>Note:</strong> These calculations provide estimates based on typical industry parameters. Actual performance may vary depending on feedstock quality, technology selection, local conditions, and operational factors. Professional feasibility studies are recommended for investment decisions.
+                    </div>
+                </div>
+            `;
+        }
+
+        // Smooth scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Observe animated elements
+            const animatedElements = document.querySelectorAll(
+                '.stat-card, .process-card, .source-card, .pros-card, .cons-card'
+            );
+            
+            animatedElements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = `all 0.6s ease ${index * 0.1}s`;
+                observer.observe(element);
+            });
+        });
+
+        // Enhanced scroll effects
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero::before');
+            
+            parallaxElements.forEach(element => {
+                const speed = scrolled * 0.5;
+                element.style.transform = `translateY(${speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
